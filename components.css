@@ -1,0 +1,85 @@
+/* Apache-2.0. Extracted and adapted navigation, skip link and cards. */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  padding: 12px;
+  background: white;
+  color: #111;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.site-header nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.site-header nav a {
+  font-size: 11px;
+  padding: 12px 0;
+  position: relative;
+}
+.site-header nav a:after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  left: 0;
+  right: 0;
+  bottom: 7px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.site-header nav a:hover:after,
+.site-header nav a[aria-current]:after {
+  transform: scaleX(1);
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  column-gap: 6vw;
+  row-gap: 80px;
+}
+.project-image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #d8d2c7;
+  perspective: 1000px;
+}
+.project-image img {
+  aspect-ratio: 1.13;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.project-image:hover img {
+  transform: scale(1.035);
+}
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 23px 0 12px;
+  gap: 20px;
+}
+.project-card h3 {
+  font-size: 39px;
+}
+.project-card > p {
+  font-size: 12px;
+  max-width: 360px;
+  margin-top: 14px;
+}

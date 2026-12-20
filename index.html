@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore selected projects, compare design stages and estimate a creative brief."
+    />
+    <title>OpenStudio Kit — Creative portfolio</title>
+    <link rel="stylesheet" href="home-comparison.css" />
+    <link rel="stylesheet" href="components.css" />
+    <link rel="stylesheet" href="home-budget.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="home-comparison.js"></script>
+    <script defer src="planner.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <strong id="brand">OpenStudio Kit</strong>
+      <nav>
+        <a href="#work">Work</a><a href="#estimate">Estimate</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <button id="mode">Dark mode</button><button id="edit">Customize</button>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <div>
+          <small id="field"></small>
+          <h1 id="headline"></h1>
+          <p id="bio"></p>
+          <a class="cta" href="#work">Selected work ↘</a>
+        </div>
+        <img id="hero" alt="" />
+      </section>
+      <section id="work">
+        <small>01 / Portfolio</small>
+        <h2>Selected work</h2>
+        <div class="project-grid" id="grid"></div>
+      </section>
+      <section class="home-comparison">
+        <div>
+          <small>02 / Process</small>
+          <h2>Before &amp; after</h2>
+          <p>Drag the divider or use the arrow keys to compare both stages.</p>
+        </div>
+        <div class="home-comparison-frame">
+          <img id="before" alt="Initial study" /><img
+            id="after"
+            class="home-comparison-photo"
+            alt="Finished study"
+          /><span class="home-comparison-label">Before</span
+          ><span class="home-comparison-label">After</span>
+          <div class="home-comparison-divider"><span>↔</span></div>
+          <input
+            class="home-comparison-range"
+            aria-label="Before and after split"
+            type="range"
+          />
+        </div>
+      </section>
+      <section class="pair">
+        <div id="estimate">
+          <small>03 / Estimate</small>
+          <h2>Plan a project</h2>
+          <div class="home-budget-controls">
+            <ol class="home-budget-progress">
+              <li>Size</li>
+              <li>Scope</li>
+              <li>Price</li>
+            </ol>
+            <fieldset data-budget-step>
+              <legend tabindex="-1">How much work?</legend>
+              <label
+                ><span id="unit"></span
+                ><input
+                  id="qty"
+                  type="number"
+                  min="1"
+                  max="100000"
+                  value="3"
+                  required
+              /></label>
+            </fieldset>
+            <fieldset data-budget-step hidden>
+              <legend tabindex="-1">Choose scope</legend>
+              <label
+                >Service level<select id="scope">
+                  <option value="1">Standard</option>
+                  <option value="1.5">Extended (+50%)</option>
+                </select></label
+              >
+            </fieldset>
+            <fieldset data-budget-step hidden>
+              <legend tabindex="-1">Your estimate</legend>
+              <p>Final scope agreed separately.</p>
+            </fieldset>
+            <output id="total" for="qty"></output>
+            <div>
+              <button class="home-budget-back">Back</button>
+              <button class="home-budget-next">Next</button>
+              <a class="home-budget-submit cta" href="#reply" hidden
+                >Discuss estimate</a
+              >
+            </div>
+          </div>
+        </div>
+        <form id="contact">
+          <small>04 / Contact</small>
+          <h2>Let’s talk</h2>
+          <label>Your email<input type="email" required id="reply" /></label
+          ><label
+            >Project brief<textarea
+              id="brief"
+              maxlength="800"
+              required
+            ></textarea>
+          </label>
+          <button class="cta">Open email draft ↗</button>
+          <button id="wa" hidden>WhatsApp ↗</button>
+          <p id="notice" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <dialog aria-label="Customize website">
+      <button id="close">Done ×</button>
+      <h2>Customize</h2>
+      <label>Industry<select id="industry"></select></label
+      ><label
+        >Palette<select id="theme">
+          <option>Clay</option>
+          <option>Forest</option>
+          <option>Ink</option>
+        </select></label
+      >
+      <label>Studio name<input id="name" /></label
+      ><label>Headline<input id="title" /></label>
+      <label
+        >Full JSON<textarea id="json" rows="9" spellcheck="false"></textarea>
+      </label>
+      <label>Import JSON<input type="file" accept=".json" id="file" /></label>
+      <p role="status" id="error"></p>
+      <button id="save">Export JSON</button>
+      <button class="cta" id="zip">Download ZIP</button>
+    </dialog>
+  </body>
+</html>

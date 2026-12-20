@@ -1,0 +1,20 @@
+{
+  "name": "Forma Office",
+  "field": "Architecture",
+  "title": "Quiet spaces. Lasting form.",
+  "bio": "We design homes and public spaces around daylight, local materials and the rhythms of daily life.",
+  "theme": "Clay",
+  "dark": false,
+  "email": "",
+  "whatsapp": "",
+  "unit": "Square metres",
+  "rate": 120,
+  "currency": "USD",
+  "before": "draft.svg",
+  "after": "court.svg",
+  "projects": [
+    { "name": "Sun Court", "type": "Residence", "image": "court.svg" },
+    { "name": "Tidal Hill", "type": "Landscape", "image": "hill.svg" },
+    { "name": "Arcade", "type": "Cultural space", "image": "arc.svg" }
+  ]
+}
